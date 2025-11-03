@@ -31,12 +31,76 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
+      console.log('🔄 Fetching products from API...');
       const response = await axios.get('/api/products');
+      console.log('✅ Products fetched:', response.data.length, 'products');
       setProducts(response.data);
       setFilteredProducts(response.data);
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching products:', error);
+      console.error('❌ Error fetching products:', error);
+      console.log('🔄 Using fallback products...');
+      
+      // Fallback products if API fails
+      const fallbackProducts = [
+        {
+          id: 1,
+          name: "Classic White T-Shirt",
+          category: "Tops",
+          price: 29.99,
+          image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500",
+          description: "Premium cotton t-shirt with comfortable fit",
+          style: "Casual"
+        },
+        {
+          id: 2,
+          name: "Slim Fit Denim Jeans",
+          category: "Bottoms",
+          price: 79.99,
+          image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500",
+          description: "Classic denim jeans with modern slim fit",
+          style: "Casual"
+        },
+        {
+          id: 3,
+          name: "Leather Jacket",
+          category: "Outerwear",
+          price: 199.99,
+          image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500",
+          description: "Genuine leather jacket with classic design",
+          style: "Edgy"
+        },
+        {
+          id: 4,
+          name: "Summer Dress",
+          category: "Dresses",
+          price: 59.99,
+          image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500",
+          description: "Light and airy summer dress perfect for warm weather",
+          style: "Feminine"
+        },
+        {
+          id: 5,
+          name: "Running Shoes",
+          category: "Shoes",
+          price: 129.99,
+          image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500",
+          description: "Comfortable running shoes with excellent support",
+          style: "Sporty"
+        },
+        {
+          id: 6,
+          name: "Formal Blazer",
+          category: "Outerwear",
+          price: 149.99,
+          image: "https://images.unsplash.com/photo-1594938291221-94f313ab01a6?w=500",
+          description: "Elegant blazer for professional occasions",
+          style: "Professional"
+        }
+      ];
+      
+      setProducts(fallbackProducts);
+      setFilteredProducts(fallbackProducts);
       setLoading(false);
     }
   };
